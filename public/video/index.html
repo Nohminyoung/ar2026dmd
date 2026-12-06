@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>결합 · 무빙 포스터</title>
+<meta name="description" content="청주대학교 디지털미디어디자인학과 제6회 졸업전시 〈결합〉 무빙 포스터">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 10px;
+    padding: 14px max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    transition: opacity .4s; }
+  .bar.hide { opacity: 0; pointer-events: none; }
+  .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600;
+    color: #fff; text-decoration: none; background: rgba(20,20,20,.55); border: 1px solid rgba(255,255,255,.18); cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-tap-highlight-color: transparent; }
+  .play { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.35); border: 0; color: #fff; font: inherit; font-size: 16px; font-weight: 600; }
+  .play.show { display: flex; }
+</style>
+</head>
+<body>
+<video id="v" src="poster.mp4" poster="poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+<button id="play" class="play" type="button">▶ 터치해서 재생</button>
+<div id="bar" class="bar">
+  <a class="btn" href="https://www.dmd2026.com/" style="margin-left:auto">졸업전시 홈페이지</a>
+</div>
+<script>
+  const v = document.getElementById('v'), play = document.getElementById('play'), bar = document.getElementById('bar');
+  // autoplay works muted; if the browser still blocks it (low-power mode etc.), show a tap-to-play layer
+  const tryPlay = () => v.play().then(() => play.classList.remove('show')).catch(() => play.classList.add('show'));
+  play.addEventListener('click', tryPlay);
+  v.addEventListener('loadedmetadata', tryPlay);
+  // buttons fade out after a few seconds; any tap brings them back
+  let t; const wake = () => { bar.classList.remove('hide'); clearTimeout(t); t = setTimeout(() => bar.classList.add('hide'), 3000); };
+  document.addEventListener('pointerdown', wake); wake();
+</script>
+</body>
+</html>
